@@ -299,6 +299,42 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);fon
   }
 }
 
+
+/* Portrait phone fallback: force the complete LeenCare navigation to remain visible */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+  header.top,
+  header.top > .wrap { height:auto !important; min-height:0 !important; overflow:visible !important; }
+  header.top > .wrap {
+    display:flex !important; flex-flow:row wrap !important;
+    align-items:center !important; justify-content:flex-start !important;
+    gap:8px 10px !important; padding:10px 14px !important;
+  }
+  header.top > .wrap > nav,
+  header.top > .wrap > navigation {
+    display:flex !important; visibility:visible !important; opacity:1 !important;
+    position:static !important; flex:1 0 100% !important;
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    height:auto !important; max-height:none !important; overflow:visible !important;
+    flex-flow:row wrap !important; align-items:center !important;
+    justify-content:flex-start !important; gap:6px !important;
+    margin:4px 0 0 !important; padding:8px 0 2px !important;
+  }
+  header.top > .wrap > nav a,
+  header.top > .wrap > nav a.hide,
+  header.top > .wrap > nav button,
+  header.top > .wrap > navigation a,
+  header.top > .wrap > navigation a.hide,
+  header.top > .wrap > navigation button {
+    display:inline-flex !important; visibility:visible !important; opacity:1 !important;
+    position:static !important; flex:0 1 auto !important;
+    width:auto !important; height:auto !important; max-height:none !important;
+    min-height:40px !important; overflow:visible !important;
+    align-items:center !important; justify-content:center !important;
+    white-space:normal !important; margin:0 !important; padding:7px 9px !important;
+    font-size:12px !important; line-height:1.35 !important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
 </head>
