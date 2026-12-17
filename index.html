@@ -337,6 +337,51 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);fon
 
 </style>
 <link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
+
+<style id="leencare-mobile-nav-final-fix">
+/* LeenCare only: override the shared mobile rule that was collapsing this navigation */
+@media screen and (max-width: 760px) {
+  body > header.top > .wrap > nav {
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:static !important;
+    flex:1 0 100% !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:6px !important;
+    margin:4px 0 0 !important;
+    padding:8px 0 2px !important;
+    border-top:1px solid var(--line) !important;
+  }
+  body > header.top > .wrap > nav a,
+  body > header.top > .wrap > nav a.hide,
+  body > header.top > .wrap > nav button {
+    display:inline-flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    flex:0 1 auto !important;
+    width:auto !important;
+    min-height:40px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:7px 9px !important;
+    margin:0 !important;
+    font-size:12px !important;
+    line-height:1.35 !important;
+    white-space:normal !important;
+  }
+  body > header.top > .wrap > nav .lang { margin-inline-start:auto !important; }
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
