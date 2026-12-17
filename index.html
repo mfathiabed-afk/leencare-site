@@ -69,6 +69,90 @@ ol.steps h4{margin:0 0 2px;font-size:1.08rem} ol.steps p{margin:0;color:var(--mu
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0} details p{margin:0 0 14px;color:var(--mut)}
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:.92em;text-align:center}
+
+
+/* Mobile hero overflow fix: keep the complete card and copy inside the viewport */
+@media (max-width: 760px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .hero,
+  .hero > .wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero > .wrap {
+    padding-inline: 16px !important;
+    margin-inline: auto !important;
+  }
+
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 20px 16px !important;
+    gap: 18px !important;
+  }
+
+  .hero-copy,
+  .hero-brand,
+  .hero-brand > div,
+  .hero h1,
+  .hero p,
+  .hero p.lead,
+  .hero-visual,
+  .cta {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-brand {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.65rem, 6vw, 2rem) !important;
+    line-height: 1.3 !important;
+    word-break: normal;
+  }
+
+  .hero p.lead {
+    font-size: 1rem !important;
+    line-height: 1.8 !important;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center !important;
+  }
+
+  .cta .btn {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 180px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero > .wrap { padding-inline: 12px !important; }
+  .hero-grid { padding: 18px 12px !important; border-radius: 22px !important; }
+  .hero h1 { font-size: 1.55rem !important; }
+  .cta .btn { flex-basis: 100%; }
+}
+
 </style>
 <link rel="stylesheet" href="assastech-design-system.css?v=20261217-nav1">
 </head>
