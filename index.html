@@ -153,6 +153,85 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);fon
   .cta .btn { flex-basis: 100%; }
 }
 
+
+
+/* LeenCare mobile menu: self-contained fallback, independent of shared CSS */
+@media screen and (max-width: 760px) {
+  header.top > .wrap {
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    height:auto !important;
+    min-height:64px !important;
+    gap:8px 10px !important;
+    padding-top:8px !important;
+    padding-bottom:8px !important;
+  }
+  header.top > .wrap > img {
+    flex:0 0 34px !important;
+    width:34px !important;
+    height:34px !important;
+  }
+  header.top > .wrap > b {
+    flex:0 1 auto !important;
+    margin-inline-end:auto !important;
+  }
+  header.top .at-mobile-menu-toggle {
+    display:inline-flex !important;
+    flex:0 0 44px !important;
+    order:3 !important;
+    width:44px !important;
+    height:44px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    margin-inline-start:auto !important;
+    border:1px solid currentColor !important;
+    border-radius:10px !important;
+    color:var(--ink, #12303d) !important;
+    background:var(--card, #fff) !important;
+    font-size:26px !important;
+    line-height:1 !important;
+    cursor:pointer !important;
+  }
+  header.top > .wrap > nav {
+    display:none !important;
+    flex:1 0 100% !important;
+    order:4 !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:4px 0 0 !important;
+    padding:8px 0 4px !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:4px !important;
+    border-top:1px solid var(--line, #d9e7ef) !important;
+  }
+  header.top.mobile-menu-open > .wrap > nav {
+    display:flex !important;
+  }
+  header.top > .wrap > nav a,
+  header.top > .wrap > nav button {
+    display:flex !important;
+    width:100% !important;
+    min-height:44px !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    padding:10px 12px !important;
+    margin:0 !important;
+    border-radius:9px !important;
+    text-align:start !important;
+    white-space:normal !important;
+    font-size:15px !important;
+    color:var(--ink, #12303d) !important;
+    background:transparent !important;
+  }
+  header.top > .wrap > nav a.hide {
+    display:flex !important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
 </head>
