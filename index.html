@@ -154,12 +154,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);fon
 }
 
 </style>
-<link rel="stylesheet" href="assastech-design-system.css?v=20261217-nav1">
+<link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <img src="img/logo.png" alt="LeenCare"><b>LeenCare</b>
-  <nav><a href="https://assastech.net/" target="_blank" rel="noopener">AssasTech ITS</a><a class="hide" href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a><a class="hide" href="#start"><span class="ar">كيف تبدأ</span><span class="en">Get started</span></a><a class="hide" href="#child"><span class="ar">هاتف الطفل</span><span class="en">Child phone</span></a><a class="hide" href="#faq"><span class="ar">أسئلة</span><span class="en">FAQ</span></a><a class="hide" href="#feedback"><span class="ar">ملاحظات</span><span class="en">Feedback</span></a>
+  <button class="at-mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span class="at-menu-icon" aria-hidden="true">☰</span></button>
+<nav><a href="https://assastech.net/" target="_blank" rel="noopener">AssasTech ITS</a><a class="hide" href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a><a class="hide" href="#start"><span class="ar">كيف تبدأ</span><span class="en">Get started</span></a><a class="hide" href="#child"><span class="ar">هاتف الطفل</span><span class="en">Child phone</span></a><a class="hide" href="#faq"><span class="ar">أسئلة</span><span class="en">FAQ</span></a><a class="hide" href="#feedback"><span class="ar">ملاحظات</span><span class="en">Feedback</span></a>
   <button class="lang" id="lang" type="button">English</button></nav>
 </div></header>
 
@@ -386,4 +387,28 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);fon
   b.addEventListener('click',function(){set(h.lang==='ar'?'en':'ar')});
 })();
 </script>
+
+<script>
+function toggleMobileMenu(button) {
+  const header = button.closest('header');
+  if (!header) return;
+  const isOpen = header.classList.toggle('mobile-menu-open');
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  const icon = button.querySelector('.at-menu-icon');
+  if (icon) icon.textContent = isOpen ? '×' : '☰';
+}
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('header.mobile-menu-open nav a');
+  if (!link) return;
+  const header = link.closest('header');
+  const button = header && header.querySelector('.at-mobile-menu-toggle');
+  if (button) toggleMobileMenu(button);
+});
+document.addEventListener('keydown', function(event) {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('header.mobile-menu-open .at-mobile-menu-toggle').forEach(toggleMobileMenu);
+});
+</script>
+
 </body></html>
