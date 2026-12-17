@@ -232,13 +232,79 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);fon
   }
 }
 
+
+
+/* LeenCare mobile: keep the full navigation visible without a collapsed menu */
+@media (max-width: 760px) {
+  header.top > .wrap {
+    height:auto !important;
+    min-height:58px !important;
+    padding-top:10px !important;
+    padding-bottom:10px !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    gap:8px 10px !important;
+  }
+  header.top > .wrap > img {
+    flex:0 0 34px !important;
+  }
+  header.top > .wrap > b {
+    flex:0 0 auto !important;
+  }
+  header.top > .wrap > nav {
+    display:flex !important;
+    flex:1 0 100% !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:8px 0 2px !important;
+    border-top:1px solid var(--line) !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:6px !important;
+  }
+  header.top > .wrap > nav a,
+  header.top > .wrap > nav button,
+  header.top > .wrap > nav a.hide {
+    display:inline-flex !important;
+    flex:0 1 auto !important;
+    width:auto !important;
+    min-height:40px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:7px 10px !important;
+    margin:0 !important;
+    border:1px solid var(--line) !important;
+    border-radius:9px !important;
+    background:var(--card) !important;
+    color:var(--ink) !important;
+    font-size:13px !important;
+    line-height:1.35 !important;
+    white-space:normal !important;
+    text-align:center !important;
+  }
+  header.top > .wrap > nav .lang {
+    margin-inline-start:auto !important;
+  }
+}
+@media (max-width: 380px) {
+  header.top > .wrap > nav a,
+  header.top > .wrap > nav button,
+  header.top > .wrap > nav a.hide {
+    padding-inline:8px !important;
+    font-size:12px !important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <img src="img/logo.png" alt="LeenCare"><b>LeenCare</b>
-  <button class="at-mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span class="at-menu-icon" aria-hidden="true">☰</span></button>
 <nav><a href="https://assastech.net/" target="_blank" rel="noopener">AssasTech ITS</a><a class="hide" href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a><a class="hide" href="#start"><span class="ar">كيف تبدأ</span><span class="en">Get started</span></a><a class="hide" href="#child"><span class="ar">هاتف الطفل</span><span class="en">Child phone</span></a><a class="hide" href="#faq"><span class="ar">أسئلة</span><span class="en">FAQ</span></a><a class="hide" href="#feedback"><span class="ar">ملاحظات</span><span class="en">Feedback</span></a>
   <button class="lang" id="lang" type="button">English</button></nav>
 </div></header>
